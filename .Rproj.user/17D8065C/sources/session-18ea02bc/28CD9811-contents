@@ -1,0 +1,151 @@
+---
+title: "Recovery and Performance Insights Dashboard"
+format: html
+---
+
+## Context
+
+Wearable devices like Whoop collect large amounts of physiological data, including heart rate variability (HRV), resting heart rate, sleep duration, and daily strain. While these metrics provide valuable insights, they are often presented as isolated values, making it difficult to understand how they interact to influence recovery and overall performance.
+
+This project focuses on simplifying these relationships by exploring how key lifestyle factors such as sleep, strain, and sleep debt relate to recovery. By visualizing these variables together, the goal is to help users better interpret their data and identify patterns that can inform decisions about sleep habits, training intensity, and recovery strategies.
+
+## Dataset
+
+The datasets used in this project consists of physiological cycle data collected from Whoop. Each observation represents a daily record of an individual’s biometric and behavioral metrics related to recovery and performance.
+
+Key variables include sleep duration (minutes), recovery score (%), day strain (a measure of cardiovascular load), and sleep debt (minutes), along with additional indicators such as heart rate variability (HRV), resting heart rate (RHR), and sleep performance. The dataset captures how these metrics vary over time and provides a foundation for analyzing relationships between lifestyle behaviors and recovery outcomes.
+
+Before visualization, the data was cleaned by removing missing values and converting time-related variables into appropriate formats. The selected variables were then used to explore how sleep, strain, and sleep debt influence recovery through interactive visualizations.
+
+## Motivating Question
+
+How do Sleep, Strain, and Sleep Debt Relate to Recovery?
+
+## Interactive Graphic
+
+```{r echo=FALSE, message=FALSE, warning=FALSE}
+library(readr)
+library(dplyr)
+library(plotly)
+
+phys <- read_csv("Datasets/physiological_cycles.csv", show_col_types = FALSE) |>
+  mutate(`Cycle start time` = as.POSIXct(`Cycle start time`)) |>
+  filter(
+    !is.na(`Recovery score %`),
+    !is.na(`Asleep duration (min)`),
+    !is.na(`Day Strain`),
+    !is.na(`Sleep debt (min)`)
+  )
+
+p <- plot_ly()
+
+p <- p |>
+  add_markers(
+    data = phys,
+    x = ~`Asleep duration (min)`,
+    y = ~`Recovery score %`,
+    visible = TRUE,
+    name = "Sleep",
+    marker = list(
+      color = ~`Recovery score %`,
+      colorscale = "Viridis",
+      showscale = TRUE,
+      size = 10
+    ),
+    text = ~paste(
+      "Date:", `Cycle start time`,
+      "<br>Sleep:", `Asleep duration (min)`, "min",
+      "<br>Recovery:", `Recovery score %`, "%",
+      "<br>HRV:", `Heart rate variability (ms)`, "ms",
+      "<br>Sleep Performance:", `Sleep performance %`, "%",
+      "<br>RHR:", `Resting heart rate (bpm)`, "bpm"
+    ),
+    hoverinfo = "text"
+  ) |>
+  add_markers(
+    data = phys,
+    x = ~`Day Strain`,
+    y = ~`Recovery score %`,
+    visible = FALSE,
+    name = "Strain",
+    marker = list(
+      color = "steelblue",
+      size = 10
+    ),
+    text = ~paste(
+      "Date:", `Cycle start time`,
+      "<br>Day Strain:", `Day Strain`,
+      "<br>Recovery:", `Recovery score %`, "%",
+      "<br>HRV:", `Heart rate variability (ms)`, "ms",
+      "<br>Sleep Performance:", `Sleep performance %`, "%",
+      "<br>RHR:", `Resting heart rate (bpm)`, "bpm"
+    ),
+    hoverinfo = "text"
+  ) |>
+  add_markers(
+    data = phys,
+    x = ~`Sleep debt (min)`,
+    y = ~`Recovery score %`,
+    visible = FALSE,
+    name = "Sleep Debt",
+    marker = list(
+      color = "darkorange",
+      size = 10
+    ),
+    text = ~paste(
+      "Date:", `Cycle start time`,
+      "<br>Sleep Debt:", `Sleep debt (min)`, "min",
+      "<br>Recovery:", `Recovery score %`, "%",
+      "<br>HRV:", `Heart rate variability (ms)`, "ms",
+      "<br>Sleep Performance:", `Sleep performance %`, "%",
+      "<br>RHR:", `Resting heart rate (bpm)`, "bpm"
+    ),
+    hoverinfo = "text"
+  ) |>
+  layout(
+    title = "Recovery vs Lifestyle Factors",
+    xaxis = list(title = "Asleep duration (min)"),
+    yaxis = list(title = "Recovery score %"),
+    updatemenus = list(
+      list(
+        type = "dropdown",
+        buttons = list(
+          list(
+            method = "update",
+            args = list(
+              list(visible = c(TRUE, FALSE, FALSE)),
+              list(xaxis = list(title = "Asleep Duration (min)"))
+            ),
+            label = "Sleep"
+          ),
+          list(
+            method = "update",
+            args = list(
+              list(visible = c(FALSE, TRUE, FALSE)),
+              list(xaxis = list(title = "Day Strain"))
+            ),
+            label = "Strain"
+          ),
+          list(
+            method = "update",
+            args = list(
+              list(visible = c(FALSE, FALSE, TRUE)),
+              list(xaxis = list(title = "Sleep Debt (min)"))
+            ),
+            label = "Sleep Debt"
+          )
+        )
+      )
+    )
+  )
+
+p
+```
+
+## Insights
+
+The visualization reveals clear relationships between lifestyle factors and recovery. Sleep duration shows a strong positive relationship with recovery, where higher amounts of sleep are generally associated with higher recovery scores. In contrast, day strain appears to have a weaker or slightly negative relationship with recovery, suggesting that higher physical load may reduce recovery levels.
+
+Sleep debt shows a more noticeable negative trend, where higher accumulated sleep debt is associated with lower recovery scores. This indicates that insufficient sleep over time has a compounding effect on recovery.
+
+Overall, the results suggest that prioritizing adequate sleep and minimizing sleep debt are key factors in improving recovery, while managing daily strain is important to avoid overexertion.
