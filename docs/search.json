@@ -1,0 +1,44 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Recovery and Performance Insights Dashboard",
+    "section": "",
+    "text": "Wearable devices like Whoop collect large amounts of physiological data, including heart rate variability (HRV), resting heart rate, sleep duration, and daily strain. While these metrics provide valuable insights, they are often presented as isolated values, making it difficult to understand how they interact to influence recovery and overall performance.\nThis project focuses on simplifying these relationships by exploring how key lifestyle factors such as sleep, strain, and sleep debt relate to recovery. By visualizing these variables together, the goal is to help users better interpret their data and identify patterns that can inform decisions about sleep habits, training intensity, and recovery strategies."
+  },
+  {
+    "objectID": "index.html#context",
+    "href": "index.html#context",
+    "title": "Recovery and Performance Insights Dashboard",
+    "section": "",
+    "text": "Wearable devices like Whoop collect large amounts of physiological data, including heart rate variability (HRV), resting heart rate, sleep duration, and daily strain. While these metrics provide valuable insights, they are often presented as isolated values, making it difficult to understand how they interact to influence recovery and overall performance.\nThis project focuses on simplifying these relationships by exploring how key lifestyle factors such as sleep, strain, and sleep debt relate to recovery. By visualizing these variables together, the goal is to help users better interpret their data and identify patterns that can inform decisions about sleep habits, training intensity, and recovery strategies."
+  },
+  {
+    "objectID": "index.html#dataset",
+    "href": "index.html#dataset",
+    "title": "Recovery and Performance Insights Dashboard",
+    "section": "Dataset",
+    "text": "Dataset\nThe datasets used in this project consists of physiological cycle data collected from Whoop. Each observation represents a daily record of an individual’s biometric and behavioral metrics related to recovery and performance.\nKey variables include sleep duration (minutes), recovery score (%), day strain (a measure of cardiovascular load), and sleep debt (minutes), along with additional indicators such as heart rate variability (HRV), resting heart rate (RHR), and sleep performance. The dataset captures how these metrics vary over time and provides a foundation for analyzing relationships between lifestyle behaviors and recovery outcomes.\nBefore visualization, the data was cleaned by removing missing values and converting time-related variables into appropriate formats. The selected variables were then used to explore how sleep, strain, and sleep debt influence recovery through interactive visualizations."
+  },
+  {
+    "objectID": "index.html#motivating-question",
+    "href": "index.html#motivating-question",
+    "title": "Recovery and Performance Insights Dashboard",
+    "section": "Motivating Question",
+    "text": "Motivating Question\nHow do Sleep, Strain, and Sleep Debt Relate to Recovery?"
+  },
+  {
+    "objectID": "index.html#interactive-graphic",
+    "href": "index.html#interactive-graphic",
+    "title": "Recovery and Performance Insights Dashboard",
+    "section": "Interactive Graphic",
+    "text": "Interactive Graphic"
+  },
+  {
+    "objectID": "index.html#insights",
+    "href": "index.html#insights",
+    "title": "Recovery and Performance Insights Dashboard",
+    "section": "Insights",
+    "text": "Insights\nThe visualization reveals clear relationships between lifestyle factors and recovery. Sleep duration shows a strong positive relationship with recovery, where higher amounts of sleep are generally associated with higher recovery scores. In contrast, day strain appears to have a weaker or slightly negative relationship with recovery, suggesting that higher physical load may reduce recovery levels.\nSleep debt shows a more noticeable negative trend, where higher accumulated sleep debt is associated with lower recovery scores. This indicates that insufficient sleep over time has a compounding effect on recovery.\nOverall, the results suggest that prioritizing adequate sleep and minimizing sleep debt are key factors in improving recovery, while managing daily strain is important to avoid overexertion."
+  }
+]

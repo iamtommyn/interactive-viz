@@ -1,0 +1,16 @@
+body {
+  background-color: #0b1f3a; /* navy blue */
+  color: white; /* makes text readable */
+}
+
+h1, h2, h3, h4 {
+  color: white;
+}
+
+p {
+  color: #e0e0e0;
+}
+
+.quarto-container, .content {
+  background-color: transparent;
+}
